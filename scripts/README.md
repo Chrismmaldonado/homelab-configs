@@ -30,6 +30,25 @@ Nightly encrypted backup to USB: stack configs + Nextcloud Postgres dump.
 
 Static HTML status pages for Caddy and CrowdSec (services with no admin UI).
 
+## homelab-daily-diagnostic.sh
+
+Full daily health report on the homelab host: systemd, Docker, Maintenant
+endpoints, restic backups, CrowdSec/OpenCanary, tunnels, and recent errors.
+Writes `/opt/stacks/reports/daily/YYYY-MM-DD.md`.
+
+Install on homelab and cron (14:00 UTC matches the Health Check automation):
+
+```bash
+sudo install -m755 homelab-daily-diagnostic.sh /opt/stacks/scripts/
+echo '0 14 * * * root /opt/stacks/scripts/homelab-daily-diagnostic.sh' | sudo tee /etc/cron.d/homelab-daily-diagnostic
+```
+
+## run-homelab-diagnostic-remote.sh
+
+SSH wrapper for the Cursor Health Check automation. Requires
+`HOMELAB_SSH_PASSWORD` or `HOMELAB_SSH_KEY` in the environment (never commit
+credentials). Pulls the remote report into `reports/daily/`.
+
 ---
 
 **Do not** commit credentials. Use host-local env files outside deploy paths.
