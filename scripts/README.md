@@ -30,6 +30,16 @@ Nightly encrypted backup to USB: stack configs + Nextcloud Postgres dump.
 
 Static HTML status pages for Caddy and CrowdSec (services with no admin UI).
 
+## homelab-daily-diagnostic.sh
+
+Host health report: systemd, Docker stacks, Maintenant probes, status sync age,
+restic snapshots, CrowdSec, and recent journal errors. Writes markdown to stdout.
+
+## run-homelab-diagnostic-remote.sh
+
+SSH wrapper that syncs the diagnostic script to the homelab and saves
+`reports/daily/YYYY-MM-DD.md`. Uses `HOMELAB_SSH_PASSWORD` or SSH keys.
+
 ---
 
 **Do not** commit credentials. Use host-local env files outside deploy paths.
