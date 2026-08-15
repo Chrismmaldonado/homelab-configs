@@ -18,18 +18,23 @@ Do not commit Stalwart `.env`, tunnel tokens, WireGuard private keys, or passwor
 
 ## WAN port forwards (router) — keep minimal
 
-Forward **only** these to `192.168.1.213`:
+Forward **only** these to `192.168.1.213` if still required:
 
 | Port | Service |
 |------|---------|
-| 25, 465, 587, 993 | Stalwart mail |
-| 25565 | Minecraft (Pterodactyl / Wings) |
+| 25565 | Minecraft (TCPShield / direct). Prefer proxy-only if possible. |
 
-Do **not** forward: 25575 (RCON — localhost only on host), 8085 (Stalwart admin), 4653/5873/9933/9443/9465 (removed), Homepage/Nextcloud/panel/etc. (localhost + Caddy/tunnels).
+Do **not** forward mail (25/465/587/993) if using Resend ingest — host firewall also **DROPs** WAN mail and only allows LAN / Tailscale / Docker. Do not forward RCON, panel, Wings, or admin UIs.
 
-Minecraft admin UI: `https://panel.dobasmp.net` (Pterodactyl). Wings API: `https://wings.dobasmp.net`. Game data under `/var/lib/pterodactyl/volumes/<uuid>/` (legacy tree kept at `/opt/minecraft`).
+Host applies `homelab-harden-fw.service` on boot (RCON lock, WAN mail drop, SSH/MC rate limits, SFTP LAN-only). **SSH is publickey-only** for `homelab2`.
 
-Host applies `homelab-harden-fw.service` on boot (RCON lock + mail SYN rate limits). Stalwart has built-in auth auto-ban.
+Minecraft admin UI: `https://panel.dobasmp.net` (Pterodactyl). Wings: `https://wings.dobasmp.net`. Game data under `/var/lib/pterodactyl/volumes/<uuid>/`.
+
+Stalwart has built-in auth auto-ban. CrowdSec (Caddy + sshd) + OpenCanary + Wazuh remain on-box.
+
+## Kismet (Wi-Fi WIDS)
+
+USB Archer T9UH in monitor mode on the OptiPlex; Ethernet stays the uplink. Service: `kismet.service`, UI `http://192.168.1.213:2501` (LAN/Tailscale only; host firewall drops WAN to 2501). Do not Cloudflare-tunnel or orange-cloud it. Logs: `/var/log/kismet` (`log_types=kismet`, no 24/7 pcapng). Homepage tile + portfolio copy only — no public console.
 
 ## Public site
 
@@ -39,6 +44,8 @@ Host applies `homelab-harden-fw.service` on boot (RCON lock + mail SYN rate limi
 | `scripts/deploy_pages.sh` | Deploy to Cloudflare Pages |
 | `scripts/sync_site.sh` | Status JSON → deploy when changed |
 
-## Other stacks
+## Disk encryption
 
-See `README.md`. Prefer useful services over dashboards. No Nextcloud/Postgres major bumps without a plan.
+Root is still **plaintext ext4** on `/dev/sda2` (Toshiba KSG60ZSE). Kernel reports no TPM (`ima: No TPM chip found`). Duress shred is installed (`homelab-duress.path`) but **refuses to overwrite** until LUKS exists. TPM seal needs BIOS TPM 2.0 enabled, then an **offline** LUKS conversion (live USB). Procedure: `scripts/luks-tpm-duress.md`. Do not enable ATA/OPAL passwords on the live disk.
+
+See `README.md`. Prefer useful services over dashboards. No Nextcloud/Postgres major bumps without a plan. Never recommend Vaultwarden.

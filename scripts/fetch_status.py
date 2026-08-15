@@ -6,6 +6,7 @@ import shutil
 import socket
 import struct
 import time
+import urllib.error
 import urllib.request
 import pathlib
 from datetime import datetime, timezone
@@ -193,6 +194,25 @@ def endpoint_name(target):
     return t or "unknown"
 
 
+def kismet_monitor():
+    """Local WIDS HTTP check. Do not put the LAN URL in public status JSON."""
+    up = False
+    try:
+        req = urllib.request.Request("http://127.0.0.1:2501/", method="GET")
+        with urllib.request.urlopen(req, timeout=3) as r:
+            up = r.status < 500
+    except (OSError, urllib.error.URLError, TimeoutError, ValueError):
+        up = False
+    return {
+        "id": 0,
+        "name": "Kismet",
+        "status": 1 if up else 0,
+        "uptime24": None,
+        "target": "local-wids",
+        "responseMs": None,
+    }
+
+
 
 
 def maintenant_monitors():
@@ -214,8 +234,9 @@ def maintenant_monitors():
             if players:
                 entry.update(players)
         monitors.append(entry)
+    monitors.append(kismet_monitor())
     # Stable display order
-    order = ["Homepage", "AdGuard", "Paperless", "Wazuh", "Nextcloud", "Fabric SMP"]
+    order = ["Homepage", "AdGuard", "Paperless", "Wazuh", "Nextcloud", "Fabric SMP", "Kismet"]
     monitors.sort(key=lambda m: order.index(m["name"]) if m["name"] in order else 99)
     return monitors
 

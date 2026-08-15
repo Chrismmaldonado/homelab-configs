@@ -32,6 +32,7 @@ No secrets, tokens, or live credentials. Domains appear as examples where needed
 | CrowdSec | Log-based detection and firewall bans |
 | OpenCanary | LAN honeypot; ntfy on probe |
 | Wazuh | SIEM |
+| Kismet | Wi-Fi WIDS (USB monitor mode; LAN UI only) |
 | Nextcloud | File sync |
 | Paperless-ngx | Document OCR and archive |
 | SearXNG | Meta search |

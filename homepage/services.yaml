@@ -12,48 +12,78 @@
         icon: mdi-shield-search
         server: my-docker
         container: single-node-wazuh.dashboard-1
+    - ntopng:
+        href: https://ntop.dobasmp.net
+        description: Network traffic monitor
+        icon: ntopng.png
+        server: my-docker
+        container: ntopng
+    - Kismet:
+        href: http://192.168.1.213:2501
+        description: Wi-Fi WIDS (LAN only)
+        icon: mdi-wifi
+        ping: http://192.168.1.213:2501
     - Visitors:
         href: http://192.168.1.213:8787/dash
         description: Portfolio traffic
         icon: mdi-account-eye
+        server: my-docker
+        container: visitor-intel
 
 - Daily Use:
-    - SearXNG:
-        href: https://search.dobasmp.net
-        description: Private search
-        icon: searxng.png
-        server: my-docker
-        container: searxng
     - Nextcloud:
         href: https://cloud.dobasmp.net
         description: Files and sync
         icon: nextcloud.png
         server: my-docker
         container: nextcloud
-    - Mail:
-        href: https://mail.dobasmp.net
-        description: Webmail (Roundcube)
-        icon: mdi-email
-        server: my-docker
-        container: roundcube
+        widget:
+          type: nextcloud
+          url: http://127.0.0.1:8088
+          username: "{{HOMEPAGE_VAR_NEXTCLOUD_USER}}"
+          password: "{{HOMEPAGE_VAR_NEXTCLOUD_PASSWORD}}"
+          fields: ["freespace", "activeusers", "numfiles", "numshares"]
     - Paperless:
         href: https://paperless.dobasmp.net
         description: Document archive
         icon: paperless-ngx.png
         server: my-docker
         container: paperless
-    - Minecraft:
-        href: https://panel.dobasmp.net
-        description: DoBASMP Fabric via Pterodactyl
-        icon: minecraft.png
-        server: my-docker
-        container: pterodactyl-wings
+        widget:
+          type: paperlessngx
+          url: http://127.0.0.1:8010
+          username: "{{HOMEPAGE_VAR_PAPERLESS_USER}}"
+          password: "{{HOMEPAGE_VAR_PAPERLESS_PASSWORD}}"
+          fields: ["total", "inbox"]
     - Pterodactyl:
         href: https://panel.dobasmp.net
         description: Game server panel
         icon: mdi-server
         server: my-docker
         container: pterodactyl-panel
+        widget:
+          type: pterodactyl
+          url: http://127.0.0.1:8090
+          key: "{{HOMEPAGE_VAR_PTERODACTYL_KEY}}"
+          fields: ["nodes", "servers"]
+    - SearXNG:
+        href: https://search.dobasmp.net
+        description: Private search
+        icon: searxng.png
+        server: my-docker
+        container: searxng
+    - Mail:
+        href: https://mail.dobasmp.net
+        description: Webmail (Roundcube)
+        icon: mdi-email
+        server: my-docker
+        container: roundcube
+    - Minecraft:
+        href: https://panel.dobasmp.net
+        description: DoBASMP Fabric via Pterodactyl
+        icon: minecraft.png
+        server: my-docker
+        container: pterodactyl-wings
 
 - Background Services:
     - AdGuard:
@@ -62,6 +92,26 @@
         icon: adguard-home.png
         server: my-docker
         container: adguard
+        widget:
+          type: adguard
+          url: http://127.0.0.1:3000
+          username: "{{HOMEPAGE_VAR_ADGUARD_USER}}"
+          password: "{{HOMEPAGE_VAR_ADGUARD_PASSWORD}}"
+          fields: ["queries", "blocked", "filtered"]
+    - CrowdSec:
+        href: https://app.crowdsec.net
+        description: Intrusion detection and bans
+        icon: mdi-shield-account
+        server: my-docker
+        container: crowdsec
+        target: _blank
+        widget:
+          type: crowdsec
+          url: http://127.0.0.1:8080
+          username: "{{HOMEPAGE_VAR_CROWDSEC_USER}}"
+          password: "{{HOMEPAGE_VAR_CROWDSEC_PASSWORD}}"
+          limit24h: true
+          fields: ["alerts", "bans"]
     - Caddy:
         href: https://proxy.dobasmp.net
         description: Reverse proxy and TLS
@@ -74,9 +124,3 @@
         icon: mdi-radar
         server: my-docker
         container: opencanary
-    - CrowdSec:
-        href: https://crowdsec.dobasmp.net
-        description: Intrusion detection and bans
-        icon: mdi-shield-account
-        server: my-docker
-        container: crowdsec
