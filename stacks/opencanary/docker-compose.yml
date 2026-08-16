@@ -3,22 +3,27 @@ services:
     image: thinkst/opencanary:latest
     container_name: opencanary
     restart: unless-stopped
+    entrypoint: ["/harden-locks-and-run.sh"]
     command: ["--dev", "--uid=nobody", "--gid=nogroup"]
     mem_limit: 256m
     security_opt:
       - no-new-privileges:true
     volumes:
       - ./opencanary.conf:/etc/opencanaryd/opencanary.conf:ro
+      - ./bin/harden-locks-and-run.sh:/harden-locks-and-run.sh:ro
       - ./logs:/var/tmp
+    labels:
+      maintenant.group: "security"
+      maintenant.alert.restart_threshold: "10"
     ports:
-      - "192.168.1.213:2222:2222"
-      - "192.168.1.213:2121:2121"
-      - "192.168.1.213:2323:2323"
-      - "192.168.1.213:3306:3306"
-      - "192.168.1.213:3389:3389"
-      - "192.168.1.213:5900:5900"
-      - "192.168.1.213:6379:6379"
-      - "192.168.1.213:8081:8081"
+      - "${HOMELAB_LAN_IP:-192.168.1.213}:2222:2222"
+      - "${HOMELAB_LAN_IP:-192.168.1.213}:2121:2121"
+      - "${HOMELAB_LAN_IP:-192.168.1.213}:2323:2323"
+      - "${HOMELAB_LAN_IP:-192.168.1.213}:3306:3306"
+      - "${HOMELAB_LAN_IP:-192.168.1.213}:3389:3389"
+      - "${HOMELAB_LAN_IP:-192.168.1.213}:5900:5900"
+      - "${HOMELAB_LAN_IP:-192.168.1.213}:6379:6379"
+      - "${HOMELAB_LAN_IP:-192.168.1.213}:8081:8081"
     networks:
       - canary
 

@@ -143,7 +143,7 @@
           <text x="700" y="208" text-anchor="middle" fill="#cdd6d4" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">Monitoring stack</text>
           <text x="700" y="224" text-anchor="middle" fill="#6c807e" font-family="JetBrains Mono, monospace" font-size="9">Maintenant · CrowdSec · OpenCanary · Kismet</text>
           <rect x="460" y="250" width="480" height="48" rx="8" fill="url(#panelGrad)" stroke="#1c2a2c"/>
-          <text x="700" y="272" text-anchor="middle" fill="#cdd6d4" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">Apps · Mail · Nextcloud · Paperless</text>
+          <text x="700" y="272" text-anchor="middle" fill="#cdd6d4" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">Apps · Mail · Trades · Visitors</text>
           <text x="700" y="288" text-anchor="middle" fill="#6c807e" font-family="JetBrains Mono, monospace" font-size="9">Stalwart · Roundcube · Wazuh · Restic</text>
           <!-- Game paths -->
           <rect x="20" y="370" width="132" height="52" rx="8" fill="url(#panelGrad)" stroke="#ffb020" stroke-width="1.5"/>
@@ -249,9 +249,9 @@
           <div class="tags"><span>WireGuard</span><span>Exit node</span><span>MagicDNS</span></div>
         </article>
         <article class="card reveal">
-          <h3>SearXNG</h3>
-          <p>Self-hosted SearXNG for search. No tracking, no profile building, just aggregated results.</p>
-          <div class="tags"><span>Search</span><span>Privacy</span></div>
+          <h3>Visitor intel</h3>
+          <p>Portfolio presence logging: every hit on <code>christopher.isageek.net</code> records IP, geo, device, and referer into a local SQLite dashboard. Public ingest; dashboard is password-protected.</p>
+          <div class="tags"><span>Analytics</span><span>Privacy-local</span><span>IPs</span></div>
         </article>
         <article class="card reveal">
           <h3>Caddy</h3>
@@ -265,23 +265,13 @@
         </article>
         <article class="card reveal">
           <h3>Homepage</h3>
-          <p>LAN startpage for AdGuard, Maintenant, Mail, Nextcloud, Wazuh, Paperless, CrowdSec, OpenCanary, Kismet, Minecraft, and the rest.</p>
+          <p>LAN startpage for AdGuard, Maintenant, Mail, Trades, Wazuh, CrowdSec, OpenCanary, Kismet, Minecraft, Visitors, and the rest.</p>
           <div class="tags"><span>Dashboard</span><span>LAN</span></div>
-        </article>
-        <article class="card reveal">
-          <h3>Paperless-ngx</h3>
-          <p>Document OCR and archive. Ingests from IMAP and uploads; docs stay on the homelab next to Nextcloud and mail.</p>
-          <div class="tags"><span>OCR</span><span>IMAP</span><span>Archive</span></div>
         </article>
         <article class="card reveal">
           <h3>Wazuh</h3>
           <p>Single-node SIEM (indexer + manager + dashboard) with host agent and phone alerts for high-severity events. Capped so it shares the box with Minecraft.</p>
           <div class="tags"><span>SIEM</span><span>Agent</span><span>Alerts</span></div>
-        </article>
-        <article class="card reveal">
-          <h3>Nextcloud</h3>
-          <p>Personal file sync and sharing - photos, documents, calendars - under <code>cloud.dobasmp.net</code>. Data lives on the homelab (not a public cloud). Desktop and phone apps talk to your box over HTTPS.</p>
-          <div class="tags"><span>Files</span><span>Sync</span><span>Private</span></div>
         </article>
         <article class="card reveal">
           <h3>CrowdSec</h3>
@@ -300,7 +290,7 @@
         </article>
         <article class="card reveal">
           <h3>Restic backups</h3>
-          <p>Nightly encrypted snapshots to the USB stick: stack configs, AdGuard, cron, plus PostgreSQL dumps for Nextcloud. Retention: 7 daily, 4 weekly, 2 monthly. This is disaster recovery for configs and DBs - not a full mirror of every file you upload.</p>
+          <p>Nightly encrypted snapshots to the USB stick: stack configs, AdGuard, cron, and compose files. Retention: 7 daily, 4 weekly, 2 monthly. Disaster recovery for configs — not a full mirror of every uploaded file.</p>
           <div class="tags"><span>Restic</span><span>USB</span><span>Cron</span></div>
         </article>
         <article class="card reveal">
@@ -374,7 +364,7 @@
         <div class="reliability-runbook reveal">
           <h3 class="spec-h">runbook</h3>
           <ul class="runbook-list">
-            <li><strong>On reboot:</strong> systemd starts Docker; autostart brings up DNS, proxy, CrowdSec, Nextcloud, and the rest. USB mounts via fstab for Restic. Caddy picks up certs; tunnels reconnect.</li>
+            <li><strong>On reboot:</strong> systemd starts Docker; autostart brings up DNS, proxy, CrowdSec, mail, and the rest. USB mounts via fstab for Restic. Caddy picks up certs; tunnels reconnect.</li>
             <li><strong>Status sync:</strong> <code>fetch_status.py</code> runs every minute via cron. It pulls Maintenant endpoint checks, host CPU/RAM/disk, deploy timestamp, and incident log into <code>status.json</code>, then deploys if the hash changed.</li>
             <li><strong>Monitoring:</strong> Maintenant watches HTTP/TCP endpoints, container health, host metrics, and live logs in one UI. I get alerts when something stays down.</li>
           </ul>
@@ -382,7 +372,7 @@
         <div class="reliability-backups reveal">
           <h3 class="spec-h">backups</h3>
           <ul class="runbook-list">
-            <li><strong>Restic (nightly):</strong> encrypted repo on the USB stick at <code>/mnt/backup-usb/restic</code> - compose files, Caddyfile, AdGuard config, cron, and PostgreSQL dumps for Nextcloud. Password in <code>/opt/stacks/.restic.pass</code> (root only).</li>
+            <li><strong>Restic (nightly):</strong> encrypted repo on the USB stick at <code>/mnt/backup-usb/restic</code> - compose files, Caddyfile, AdGuard config, cron. Password in <code>/opt/stacks/.restic.pass</code> (root only).</li>
             <li><strong>Configs:</strong> same paths are in the Restic job; I also keep timestamped <code>.bak</code> files before edits.</li>
             <li><strong>AdGuard:</strong> periodic export of DNS rewrites and settings so I can rebuild filtering after a wipe.</li>
             <li><strong>Recovery test:</strong> full stack has come back from reboot in ~2 minutes. I treat that as the baseline DR drill.</li>

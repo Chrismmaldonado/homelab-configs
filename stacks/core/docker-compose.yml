@@ -7,15 +7,22 @@ services:
     volumes:
       - /opt/stacks/adguard/work:/opt/adguardhome/work
       - /opt/stacks/adguard/conf:/opt/adguardhome/conf
+    labels:
+      maintenant.group: "dns"
+      maintenant.alert.restart_threshold: "15"
 
   homepage:
     image: ghcr.io/gethomepage/homepage:latest
     container_name: homepage
     restart: unless-stopped
-    ports:
-      - "127.0.0.1:3001:3000"
+    network_mode: host
+    env_file:
+      - /opt/stacks/homepage/.env
     environment:
-      - HOMEPAGE_ALLOWED_HOSTS=192.168.1.213:3001,localhost:3001,100.112.109.117:3001,home.dobasmp.net
+      - PORT=3001
+      - HOMEPAGE_ALLOWED_HOSTS=${HOMELAB_LAN_IP:-192.168.1.213}:3001,localhost:3001,100.112.109.117:3001,home.dobasmp.net
     volumes:
       - /opt/stacks/homepage/config:/app/config
       - /var/run/docker.sock:/var/run/docker.sock:ro
+    labels:
+      maintenant.group: "frontend"

@@ -1,26 +1,33 @@
 services:
   stalwart:
-    image: stalwartlabs/stalwart:v0.16
+    image: stalwartlabs/stalwart:v0.16.17
     container_name: stalwart
     restart: unless-stopped
     env_file:
       - .env
     ports:
-      - "25:25"
-      - "465:465"
-      - "587:587"
-      - "993:993"
-      - "5873:587"
-      - "4653:465"
-      - "9933:993"
-      - "9465:465"
-      - "9443:993"
+      # Bind LAN/localhost/docker0 only. Tailscale IP binds race at boot
+      # ("address already in use") and leave the container Created for hours.
+      # Tailscale reachability is via tailscale-mail-dnat.service → LAN IP.
+      - "127.0.0.1:25:25"
+      - "${HOMELAB_LAN_IP:-192.168.1.213}:25:25"
+      - "172.17.0.1:25:25"
+      - "127.0.0.1:465:465"
+      - "${HOMELAB_LAN_IP:-192.168.1.213}:465:465"
+      - "172.17.0.1:465:465"
+      - "127.0.0.1:587:587"
+      - "${HOMELAB_LAN_IP:-192.168.1.213}:587:587"
+      - "172.17.0.1:587:587"
+      - "127.0.0.1:993:993"
+      - "${HOMELAB_LAN_IP:-192.168.1.213}:993:993"
+      - "172.17.0.1:993:993"
       - "127.0.0.1:8085:8080"
     volumes:
       - stalwart-etc:/etc/stalwart
       - stalwart-data:/var/lib/stalwart
     labels:
       maintenant.group: "mail"
+      maintenant.update.ignore_major: "true"
       maintenant.endpoint.0.tcp: "127.0.0.1:993"
       maintenant.endpoint.0.interval: "60s"
       maintenant.endpoint.1.tcp: "127.0.0.1:25"

@@ -16,6 +16,7 @@ No secrets, tokens, or live credentials. Domains appear as examples where needed
 | `stacks/mail-setup/` | Profile hosting (examples only in git) |
 | `stacks/maintenant/` | Monitoring |
 | `stacks/opencanary/` | LAN honeypot + ntfy alerter |
+| `stacks/visitor-intel/` | Portfolio visitor ingest + dashboard |
 | `stacks/crowdsec/` | CrowdSec |
 | `caddy/` | Caddyfile example |
 | `homepage/` | Homepage config |
@@ -31,16 +32,15 @@ No secrets, tokens, or live credentials. Domains appear as examples where needed
 | Maintenant | Uptime checks, metrics, logs, status page |
 | CrowdSec | Log-based detection and firewall bans |
 | OpenCanary | LAN honeypot; ntfy on probe |
+| Visitor intel | Portfolio visitor IP/geo log |
 | Wazuh | SIEM |
 | Kismet | Wi-Fi WIDS (USB monitor mode; LAN UI only) |
-| Nextcloud | File sync |
-| Paperless-ngx | Document OCR and archive |
-| SearXNG | Meta search |
 | ntfy | Push notifications |
 | Stalwart | IMAP/SMTP; outbound relay optional |
 | Roundcube | Webmail at mail.dobasmp.net |
 | cloudflared-mail | Public webmail tunnel |
 | Homepage | LAN dashboard |
+| Paper trader | Simulated portfolio at trades.dobasmp.net |
 | terminal-gateway | Read-only public shell over tunnel |
 | Restic | Nightly encrypted backups to USB |
 

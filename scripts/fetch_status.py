@@ -20,10 +20,9 @@ MC_PORT = 25565
 NAME_MAP = {
     "home.dobasmp.net": "Homepage",
     "adguard.dobasmp.net": "AdGuard",
-    "paperless.dobasmp.net": "Paperless",
     "wazuh.dobasmp.net": "Wazuh",
-    "cloud.dobasmp.net": "Nextcloud",
     "25565": "Fabric SMP",
+    "trades.dobasmp.net": "Trades",
 }
 
 

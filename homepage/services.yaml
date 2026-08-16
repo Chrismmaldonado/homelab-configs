@@ -24,37 +24,13 @@
         icon: mdi-wifi
         ping: http://192.168.1.213:2501
     - Visitors:
-        href: http://192.168.1.213:8787/dash
-        description: Portfolio traffic
+        href: https://ingest.dobasmp.net/dash
+        description: Portfolio visitor log (all IPs)
         icon: mdi-account-eye
         server: my-docker
         container: visitor-intel
 
 - Daily Use:
-    - Nextcloud:
-        href: https://cloud.dobasmp.net
-        description: Files and sync
-        icon: nextcloud.png
-        server: my-docker
-        container: nextcloud
-        widget:
-          type: nextcloud
-          url: http://127.0.0.1:8088
-          username: "{{HOMEPAGE_VAR_NEXTCLOUD_USER}}"
-          password: "{{HOMEPAGE_VAR_NEXTCLOUD_PASSWORD}}"
-          fields: ["freespace", "activeusers", "numfiles", "numshares"]
-    - Paperless:
-        href: https://paperless.dobasmp.net
-        description: Document archive
-        icon: paperless-ngx.png
-        server: my-docker
-        container: paperless
-        widget:
-          type: paperlessngx
-          url: http://127.0.0.1:8010
-          username: "{{HOMEPAGE_VAR_PAPERLESS_USER}}"
-          password: "{{HOMEPAGE_VAR_PAPERLESS_PASSWORD}}"
-          fields: ["total", "inbox"]
     - Pterodactyl:
         href: https://panel.dobasmp.net
         description: Game server panel
@@ -66,18 +42,18 @@
           url: http://127.0.0.1:8090
           key: "{{HOMEPAGE_VAR_PTERODACTYL_KEY}}"
           fields: ["nodes", "servers"]
-    - SearXNG:
-        href: https://search.dobasmp.net
-        description: Private search
-        icon: searxng.png
-        server: my-docker
-        container: searxng
     - Mail:
         href: https://mail.dobasmp.net
         description: Webmail (Roundcube)
         icon: mdi-email
         server: my-docker
         container: roundcube
+    - Trades:
+        href: https://trades.dobasmp.net
+        description: Portfolio
+        icon: mdi-chart-line
+        server: my-docker
+        container: papertrader
     - Minecraft:
         href: https://panel.dobasmp.net
         description: DoBASMP Fabric via Pterodactyl

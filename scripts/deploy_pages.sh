@@ -5,8 +5,14 @@ set -euo pipefail
 SITE=/opt/stacks/site
 ENVFILE=/opt/stacks/.cf.env
 PROJECT=christopher-lab
-PW=9450
-dsudo() { echo "$PW" | sudo -S "$@"; }
+# Prefer askpass file created by the operator; never embed a password here.
+if [ -n "${HOMELAB_SUDO_PASSWORD:-}" ]; then
+  dsudo() { printf '%s\n' "$HOMELAB_SUDO_PASSWORD" | sudo -S -p '' "$@"; }
+elif [ -f /tmp/hl-sudo.pw ]; then
+  dsudo() { sudo -S -p '' "$@" </tmp/hl-sudo.pw; }
+else
+  dsudo() { sudo "$@"; }
+fi
 
 if [ ! -f "$ENVFILE" ]; then
   echo "ERROR: $ENVFILE not found. Create it with CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID."

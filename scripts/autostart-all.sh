@@ -45,12 +45,10 @@ up /opt/stacks/cloudflared-mail
 up /opt/stacks/mail-setup
 
 # Apps
-up /opt/stacks/searxng
-up /opt/stacks/paperless
-up /opt/stacks/nextcloud --env-file /opt/stacks/.expand.secrets
 up /opt/stacks/maintenant
 up /opt/stacks/opencanary
 up /opt/stacks/crowdsec
+up /opt/stacks/papertrader
 
 # Public shell / visitors
 up /opt/stacks/terminal-gateway
