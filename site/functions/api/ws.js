@@ -5,6 +5,8 @@ const HEADERS = {
   "Access-Control-Allow-Methods": "GET, OPTIONS",
 };
 
+const STABLE = "wss://terminal.dobasmp.net";
+
 export async function onRequest(context) {
   if (context.request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: HEADERS });
@@ -16,12 +18,10 @@ export async function onRequest(context) {
     });
   }
 
-  const url = context.env.WS_URL || "";
-  const fallbacks = [];
-  if (context.env.WS_FALLBACK_URL) {
-    fallbacks.push(context.env.WS_FALLBACK_URL);
-  }
-  fallbacks.push("wss://terminal.christopher-lab.pages.dev");
+  const envUrl = context.env.WS_URL || "";
+  const url = (envUrl.includes("trycloudflare.com") || !envUrl) ? STABLE : envUrl;
+  const fallbacks = [STABLE];
+  if (context.env.WS_FALLBACK_URL) fallbacks.push(context.env.WS_FALLBACK_URL);
 
   const body = {
     url,

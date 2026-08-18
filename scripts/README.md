@@ -34,7 +34,7 @@ Does not prune in-use images or compose volumes.
 
 ## status-pages/refresh.sh
 
-Static HTML status pages for Caddy and CrowdSec (services with no admin UI).
+Static HTML status page for Caddy (no admin UI). CrowdSec uses https://app.crowdsec.net.
 
 ---
 

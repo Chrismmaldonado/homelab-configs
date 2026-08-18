@@ -18,11 +18,11 @@ services:
     cap_drop:
       - ALL
 
-  cloudflared-quick:
+  cloudflared-terminal:
     image: cloudflare/cloudflared:latest
     container_name: cloudflared-terminal
     restart: unless-stopped
     network_mode: host
-    command: tunnel --no-autoupdate --url http://127.0.0.1:7681
-    profiles:
-      - quick-tunnel
+    command: tunnel --no-autoupdate run --token ${TUNNEL_TOKEN}
+    env_file:
+      - .env

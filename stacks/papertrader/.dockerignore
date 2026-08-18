@@ -1,0 +1,7 @@
+data
+secrets.env
+__pycache__
+*.pyc
+.git
+patch_*.py
+showov.py

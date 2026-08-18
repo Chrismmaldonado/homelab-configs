@@ -1,0 +1,29 @@
+services:
+  mail-ingest:
+    image: python:3.12-alpine
+    container_name: mail-ingest
+    restart: unless-stopped
+    network_mode: host
+    working_dir: /app
+    command:
+      - sh
+      - -c
+      - "apk add --no-cache curl >/dev/null && python -u /app/server.py"
+    environment:
+      TZ: America/Chicago
+      INGEST_BIND: "127.0.0.1"
+      INGEST_PORT: "3025"
+      SMTP_HOST: "127.0.0.1"
+      SMTP_PORT: "587"
+      SMTP_USER: "chris@dobasmp.net"
+      # SMTP_PASS from .env — authenticated inject skips SPF/spam false positives
+      DEFAULT_RCPT: "chris@dobasmp.net"
+    env_file:
+      - .env
+    volumes:
+      - ./server.py:/app/server.py:ro
+    labels:
+      maintenant.group: "mail"
+      maintenant.endpoint.0.http: "http://127.0.0.1:3025/health"
+      maintenant.endpoint.0.interval: "60s"
+      maintenant.endpoint.0.http.expected-status: "200"

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trades</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css?v=4" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <h1>Trades</h1>
+      <div class="top-right">
+        <span id="phase" class="pill">—</span>
+        <button id="btn-pause" class="toggle" data-on="0">Pause</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div id="equity-value" class="big">—</div>
+      <div id="equity-pnl" class="pnl">—</div>
+    </section>
+
+    <section class="card chart-card">
+      <canvas id="equity-chart"></canvas>
+    </section>
+
+    <section class="grid-2">
+      <article class="card">
+        <h2>Holdings</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Symbol</th><th>Qty</th><th>Last</th><th>Value</th><th>P&amp;L</th></tr>
+            </thead>
+            <tbody id="holdings-body"></tbody>
+          </table>
+        </div>
+        <p id="cash-line" class="muted"></p>
+      </article>
+
+      <article class="card">
+        <h2>Money</h2>
+        <div class="form-row">
+          <input id="cash-amt" type="number" step="0.01" placeholder="500" />
+          <button id="btn-add" class="action">Add</button>
+          <button id="btn-deposit" class="action">Add &amp; buy</button>
+        </div>
+        <div class="form-row">
+          <input id="cash-set" type="number" step="0.01" placeholder="Cash" />
+          <button id="btn-set" class="action">Set cash</button>
+        </div>
+        <div class="form-row">
+          <input id="mv-amt" type="number" step="0.01" placeholder="Amount" />
+          <button id="btn-to-pos" class="action">Day → book</button>
+          <button id="btn-to-day" class="action">Book → day</button>
+        </div>
+        <button id="btn-rebalance" class="action wide">Rebalance</button>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>Order</h2>
+      <div class="form-row">
+        <input id="ord-sym" placeholder="VOO" />
+        <select id="ord-side">
+          <option value="buy">Buy</option>
+          <option value="sell">Sell</option>
+        </select>
+        <input id="ord-qty" type="number" step="0.0001" placeholder="Qty" />
+        <input id="ord-amt" type="number" step="0.01" placeholder="$" />
+        <button id="btn-order" class="action">Send</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Fills</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Time</th><th>Side</th><th>Symbol</th><th>Qty</th><th>Price</th></tr>
+          </thead>
+          <tbody id="blotter-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <script src="/static/app.js?v=4"></script>
+</body>
+</html>

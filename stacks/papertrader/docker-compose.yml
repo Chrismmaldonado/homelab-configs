@@ -1,0 +1,31 @@
+name: papertrader
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "5m"
+    max-file: "2"
+
+services:
+  papertrader:
+    build: .
+    image: homelab-papertrader:local
+    container_name: papertrader
+    restart: unless-stopped
+    mem_limit: 1g
+    mem_reservation: 256m
+    cpus: "1.0"
+    ports:
+      - "127.0.0.1:3031:8080"
+    env_file:
+      - ./secrets.env
+    environment:
+      TZ: America/Chicago
+      PAPERTRADER_DATA: /data
+    volumes:
+      - ./data:/data
+    security_opt:
+      - no-new-privileges:true
+    logging: *logging
+    labels:
+      maintenant.update.ignore_major: "true"

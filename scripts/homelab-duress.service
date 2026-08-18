@@ -1,0 +1,8 @@
+[Unit]
+Description=Homelab duress: destroy LUKS/TPM unlock material
+DefaultDependencies=no
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/homelab-duress-shred --yes
+TimeoutStartSec=120

@@ -1,0 +1,13 @@
+[Unit]
+Description=Adopt homelab LAN when the OptiPlex is on a new router
+After=network-online.target docker.service tailscaled.service
+Wants=network-online.target
+# Do not RemainAfterExit — dispatcher must be able to run this again.
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/homelab-adopt-lan.sh
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

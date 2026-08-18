@@ -16,6 +16,8 @@ stacks/pterodactyl/.api-token
 stacks/pterodactyl/.server-uuid
 stacks/pterodactyl/.server-id
 stacks/pterodactyl/data/
+stacks/papertrader/secrets.env
+stacks/papertrader/data/
 
 # local backups and logs
 *.bak

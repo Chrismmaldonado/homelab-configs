@@ -1,5 +1,5 @@
 (function () {
-  const DEFAULT_FALLBACKS = ["wss://terminal.christopher-lab.pages.dev"];
+  const DEFAULT_FALLBACKS = ["wss://terminal.dobasmp.net"];
   const mount = document.getElementById("terminal-mount");
   const statusEl = document.getElementById("terminal-status");
   if (!mount) return;

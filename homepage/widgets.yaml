@@ -1,6 +1,5 @@
 ---
 - resources:
-    label: HOMELAB2
     cpu: true
     memory: true
     disk: /
@@ -22,7 +21,7 @@
     cache: 5
 - search:
     provider: custom
-    url: https://search.dobasmp.net/search?q=
-    target: _blank
+    url: "#find"
+    target: _self
     focus: false
-    showSearchSuggestions: true
+    showSearchSuggestions: false

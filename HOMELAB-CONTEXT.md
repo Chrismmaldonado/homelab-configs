@@ -28,6 +28,10 @@ Do **not** forward mail (25/465/587/993) if using Resend ingest — host firewal
 
 Host applies `homelab-harden-fw.service` on boot (RCON lock, WAN mail drop, SSH/MC rate limits, SFTP LAN-only). **SSH is publickey-only** for `homelab2`.
 
+## New router / house move
+
+`homelab-adopt-lan.sh` (systemd + networkd-dispatcher) records the **ethernet gateway MAC**. Reboots and ISP WAN-IP changes are ignored. A different router MAC rebinds firewall LAN CIDR, Docker LAN publishes, AdGuard rewrites, Tailscale subnet route, and mail DNAT. It does **not** configure the router. **Minecraft TCP 25565** is still a manual port forward to the new LAN IP. Tunnels do not need forwards.
+
 Minecraft admin UI: `https://panel.dobasmp.net` (Pterodactyl). Wings: `https://wings.dobasmp.net`. Game data under `/var/lib/pterodactyl/volumes/<uuid>/`.
 
 Stalwart has built-in auth auto-ban. CrowdSec (Caddy + sshd) + OpenCanary + Wazuh remain on-box.

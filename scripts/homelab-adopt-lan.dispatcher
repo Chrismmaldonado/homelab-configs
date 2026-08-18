@@ -1,0 +1,9 @@
+#!/bin/bash
+# networkd-dispatcher hook: only ethernet becoming routable can mean a new router.
+# Virtual interfaces (docker, tailscale, veth) are ignored by the main script too.
+set -euo pipefail
+case "${IFACE:-}" in
+  enp*|enx*|eth*|eno*) ;;
+  *) exit 0 ;;
+esac
+systemctl start homelab-adopt-lan.service

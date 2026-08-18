@@ -87,13 +87,6 @@ proxy.dobasmp.net {
 	file_server
 }
 
-crowdsec.dobasmp.net {
-	import cf
-	encode gzip
-	root * /srv/status/crowdsec
-	file_server
-}
-
 monitor.dobasmp.net {
 	import cf
 	encode gzip
@@ -124,4 +117,10 @@ wings.dobasmp.net {
 	import cf
 	encode gzip
 	reverse_proxy 127.0.0.1:8091
+}
+
+trades.dobasmp.net {
+	import cf
+	encode gzip
+	reverse_proxy 127.0.0.1:3031
 }

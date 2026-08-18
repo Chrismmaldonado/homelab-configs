@@ -11,9 +11,9 @@ cardBlur: sm
 useEqualHeights: true
 target: _self
 quicklaunch:
-  searchDescriptions: true
-  hideInternetSearch: false
-  showSearchSuggestions: true
+  searchDescriptions: false
+  hideInternetSearch: true
+  showSearchSuggestions: false
 layout:
   Administration:
     style: row

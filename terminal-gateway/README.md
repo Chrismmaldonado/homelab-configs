@@ -11,17 +11,18 @@ Read-only WebSocket gateway for the public portfolio terminal.
 | Deny sensitive files | `.env`, `.cf.env`, `*.key`, `*.pem`, `*.db`, most dotfiles |
 | Output redaction | IPs, emails, token-like strings |
 | Container hardening | read-only rootfs, UID 10001, `cap_drop: ALL`, `no-new-privileges` |
-| Exposure | `127.0.0.1:7681` → Cloudflare quick tunnel (outbound only) |
+| Exposure | `127.0.0.1:7681` → named Cloudflare Tunnel `terminal.dobasmp.net` |
 
 Full application code lives on the homelab host; this folder ships the **Docker deployment pattern**.
 
 ## Run
 
 ```bash
-docker compose --profile quick-tunnel up -d --build
+# Requires /opt/stacks/terminal-gateway/.env with TUNNEL_TOKEN (from setup_tunnel.py)
+docker compose up -d --build
 ```
 
-After restart, sync the new `trycloudflare.com` URL into your site's `ws-config.json` (see `site/ws-config.example.json`).
+Stable WebSocket URL: `wss://terminal.dobasmp.net` (see `site/ws-config.example.json`).
 
 ## Audit
 

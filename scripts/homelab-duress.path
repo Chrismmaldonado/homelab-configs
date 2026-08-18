@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch for homelab duress signal
+
+[Path]
+PathExists=/run/homelab-duress
+Unit=homelab-duress.service
+
+[Install]
+WantedBy=multi-user.target

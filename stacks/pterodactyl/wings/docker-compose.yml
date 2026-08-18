@@ -8,7 +8,8 @@ services:
       - wings0
     ports:
       - "127.0.0.1:8091:8080"
-      - "2022:2022"
+      - "127.0.0.1:2022:2022"
+      - "${HOMELAB_LAN_IP:-192.168.1.213}:2022:2022"
     environment:
       TZ: America/Chicago
       WINGS_UID: 988

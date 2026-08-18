@@ -1,5 +1,5 @@
 #!/bin/bash
-# Generate static status pages for services that have no web UI (Caddy, CrowdSec).
+# Generate static status page for Caddy (no admin UI).
 # Output is mounted read-only into Caddy at /srv/status and served over TLS.
 # Wire into cron every minute:  * * * * * root /opt/stacks/status-pages/refresh.sh
 set -euo pipefail
@@ -18,7 +18,7 @@ code{color:#ffb020}.meta{color:#6c807e;font-size:.8rem;margin-top:1.5rem}
 ul{margin:.4rem 0 0;padding-left:1.2rem;line-height:1.55}'
 
 # --- Caddy status page: list configured proxied hosts ---
-HOSTS=$(grep -E '^[a-z0-9].*\.example\.com \{' /opt/stacks/proxy/Caddyfile | sed 's/ {//' | sort)
+HOSTS=$(grep -E '^[a-z0-9].*\.dobasmp\.net \{' /opt/stacks/proxy/Caddyfile | sed 's/ {//' | sort)
 CADDY_UP="down"
 if docker ps --format '{{.Names}}' | grep -qx caddy; then CADDY_UP=up; fi
 ROWS=""
@@ -27,6 +27,7 @@ while IFS= read -r h; do
   ROWS="${ROWS}<tr><td><a href=\"https://${h}/\">${h}</a></td><td class=\"k\">proxied</td></tr>"
 done <<< "$HOSTS"
 
+mkdir -p "$OUT/caddy"
 cat > "$OUT/caddy/index.html" <<HTML
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Caddy · proxy</title><style>${CSS}</style></head><body><div class="wrap">
@@ -42,41 +43,7 @@ ${ROWS}
 </div></body></html>
 HTML
 
-# --- CrowdSec status page: engine, bouncer, decisions, collections, alerts ---
-CS_UP="down"
-if docker ps --format '{{.Names}}' | grep -qx crowdsec; then CS_UP=up; fi
-BOUNCE=$(systemctl is-active crowdsec-firewall-bouncer 2>/dev/null || echo unknown)
-ALERTS=$(docker exec crowdsec cscli alerts list -l 10 -o human 2>/dev/null || true)
-COLLECTIONS=$(docker exec crowdsec cscli collections list -o human 2>/dev/null | head -25 || true)
-
-HUMAN=$(docker exec crowdsec cscli decisions list 2>/dev/null || true)
-if echo "$HUMAN" | grep -qi 'No active decisions'; then
-  DEC_BLOCK="<p class=\"ok\">No active decisions — firewall is idle.</p>"
-elif [ -n "$HUMAN" ]; then
-  DEC_BLOCK="<pre style=\"white-space:pre-wrap;margin:0;font-size:.78rem\">$(echo "$HUMAN" | sed 's/&/\&amp;/g;s/</\&lt;/g')</pre>"
-else
-  DEC_BLOCK="<p class=\"warn\">Could not query decisions.</p>"
-fi
-
-cat > "$OUT/crowdsec/index.html" <<HTML
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="60">
-<title>CrowdSec · IDS</title><style>${CSS}</style></head><body><div class="wrap">
-<h1>CrowdSec</h1>
-<p class="sub">IDS that reads Caddy + SSH logs and bans bad IPs via the host firewall bouncer. Auto-refreshes every 60s.</p>
-<div class="card">
-<span class="k">engine</span> · <span class="$( [ "$CS_UP" = up ] && echo ok || echo bad )">${CS_UP}</span>
- · <span class="k">firewall bouncer</span> · <span class="$( [ "$BOUNCE" = active ] && echo ok || echo warn )">${BOUNCE}</span>
-</div>
-<div class="card"><strong>Active decisions (bans)</strong>${DEC_BLOCK}</div>
-<div class="card"><strong>Collections</strong>
-<pre style="white-space:pre-wrap;margin:.5rem 0 0;font-size:.78rem">$(echo "$COLLECTIONS" | sed 's/&/\&amp;/g;s/</\&lt;/g')</pre>
-</div>
-<div class="card"><strong>Recent alerts</strong>
-<pre style="white-space:pre-wrap;margin:.5rem 0 0;font-size:.78rem">$(echo "$ALERTS" | sed 's/&/\&amp;/g;s/</\&lt;/g')</pre>
-</div>
-<p class="meta">Generated $(date -Is) · CLI: <code>docker exec crowdsec cscli decisions list</code></p>
-</div></body></html>
-HTML
+# CrowdSec UI is https://app.crowdsec.net — no local status page.
+rm -rf "$OUT/crowdsec"
 
 echo "refreshed status pages at $(date -Is)"

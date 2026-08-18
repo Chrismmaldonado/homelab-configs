@@ -1,0 +1,10 @@
+{
+  "name": "dobasmp-email-ingest",
+  "main": "src/index.js",
+  "compatibility_date": "2026-07-01",
+  "account_id": "b049b28a9216c24330e70045576d784f",
+  "workers_dev": false,
+  "vars": {
+    "INGEST_URL": "https://paperless.dobasmp.net/__mail_ingest/ingest"
+  }
+}
