@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Customer portal signup | Vexrack IT</title>
+  <meta name="description" content="Create your Vexrack support portal account. You choose the username and password. View visit notes anytime." />
+  <meta name="theme-color" content="#0b1012" />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://vexrack.com/portal" />
+  <link rel="icon" href="/assets/vexrack-logo-square.jpg" type="image/jpeg" />
+  <link rel="apple-touch-icon" href="/assets/vexrack-logo-square.jpg" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1012;
+      --bg2: #10171a;
+      --ink: #eef4f3;
+      --muted: #93a6a3;
+      --line: rgba(238, 244, 243, 0.1);
+      --accent: #2ec4b6;
+      --brand: Outfit, system-ui, sans-serif;
+      --body: "Source Sans 3", system-ui, sans-serif;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: var(--body);
+      line-height: 1.55;
+      background:
+        radial-gradient(900px 480px at 8% -8%, rgba(46, 196, 182, 0.16), transparent 58%),
+        radial-gradient(700px 420px at 100% 8%, rgba(180, 140, 90, 0.07), transparent 50%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+    }
+    .wrap { width: min(640px, calc(100% - 2rem)); margin: 0 auto; padding: 1.35rem 0 3rem; }
+    .brand {
+      font-family: var(--brand);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .brand span { color: var(--accent); }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.25rem 0 1.75rem;
+    }
+    nav a.back { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+    nav a.back:hover { color: var(--accent); }
+    h1 {
+      font-family: var(--brand);
+      font-size: clamp(1.8rem, 4.5vw, 2.4rem);
+      letter-spacing: -0.02em;
+      margin: 0 0 0.55rem;
+      line-height: 1.1;
+    }
+    .lede {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 34rem;
+    }
+    .steps {
+      margin: 0 0 1.75rem;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+    .steps li { padding-left: 1rem; border-left: 2px solid rgba(46, 196, 182, 0.4); }
+    .form {
+      display: grid;
+      gap: 1rem;
+      position: relative;
+      max-width: 34rem;
+    }
+    .row {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 1fr 1fr;
+    }
+    .field { display: grid; gap: 0.4rem; }
+    .field label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .field .hint { font-weight: 400; color: var(--muted); font-size: 0.85rem; }
+    .field input {
+      width: 100%;
+      padding: 0.85rem 0.95rem;
+      border: 1px solid var(--line);
+      border-radius: 0.4rem;
+      background: rgba(238, 244, 243, 0.03);
+      color: var(--ink);
+      font: inherit;
+    }
+    .field input:focus {
+      outline: none;
+      border-color: rgba(46, 196, 182, 0.55);
+      box-shadow: 0 0 0 3px rgba(46, 196, 182, 0.14);
+    }
+    .hp { position: absolute; left: -9999px; opacity: 0; height: 0; width: 0; overflow: hidden; }
+    .cta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 0.2rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.88rem 1.25rem;
+      border-radius: 0.4rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font: inherit;
+      transition: transform 0.25s var(--ease), background 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .primary { background: var(--accent); color: #04201d; }
+    .primary:hover { background: #45d4c6; }
+    .ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+    .status { margin: 0; min-height: 1.4em; color: var(--muted); }
+    .status.ok { color: var(--accent); }
+    .status.err { color: #f0a0a0; }
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    @media (max-width: 560px) {
+      .row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="/">Vex<span>rack</span></a>
+      <a class="back" href="https://support.vexrack.com">Already have an account?</a>
+    </nav>
+
+    <h1>Create your portal account</h1>
+    <p class="lede">
+      You pick the username and password. We never email your password.
+      After signup, sign in to review visit notes anytime.
+    </p>
+    <ul class="steps">
+      <li>1. Create your account below</li>
+      <li>2. Sign in at support.vexrack.com</li>
+      <li>3. Tell Chris your username so he can attach your ticket notes</li>
+    </ul>
+
+    <form class="form" id="portal-form" novalidate>
+      <div class="hp" aria-hidden="true">
+        <label>Company <input type="text" name="company" tabindex="-1" autocomplete="off" /></label>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="firstName">First name</label>
+          <input id="firstName" name="firstName" required autocomplete="given-name" />
+        </div>
+        <div class="field">
+          <label for="lastName">Last name</label>
+          <input id="lastName" name="lastName" required autocomplete="family-name" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required autocomplete="email" />
+      </div>
+      <div class="field">
+        <label for="phone">Phone <span class="hint">(optional)</span></label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" />
+      </div>
+      <div class="field">
+        <label for="username">Username <span class="hint">(letters, numbers, . _ -)</span></label>
+        <input id="username" name="username" required autocomplete="username" minlength="3" maxlength="40" />
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="password">Password <span class="hint">(8+ with a letter and number)</span></label>
+          <input id="password" name="password" type="password" required autocomplete="new-password" minlength="8" />
+        </div>
+        <div class="field">
+          <label for="password2">Confirm password</label>
+          <input id="password2" name="password2" type="password" required autocomplete="new-password" minlength="8" />
+        </div>
+      </div>
+      <div class="cta">
+        <button class="btn primary" type="submit" id="submit-btn">Create account</button>
+        <a class="btn ghost" href="https://support.vexrack.com">Sign in</a>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+
+    <footer>
+      Questions? <a href="tel:+15153296694">515-329-6694</a>
+      or <a href="mailto:contact@vexrack.com">contact@vexrack.com</a>
+    </footer>
+  </div>
+  <script>
+    const form = document.getElementById("portal-form");
+    const status = document.getElementById("status");
+    const btn = document.getElementById("submit-btn");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      status.className = "status";
+      status.textContent = "";
+
+      const data = Object.fromEntries(new FormData(form).entries());
+      if (!/^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(data.password || "")) {
+        status.className = "status err";
+        status.textContent = "Password needs 8+ characters with a letter and a number.";
+        return;
+      }
+      if (data.password !== data.password2) {
+        status.className = "status err";
+        status.textContent = "Passwords do not match.";
+        return;
+      }
+
+      btn.disabled = true;
+      status.textContent = "Creating account...";
+      try {
+        const res = await fetch("/api/portal/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            firstName: data.firstName,
+            lastName: data.lastName,
+            email: data.email,
+            phone: data.phone || "",
+            username: data.username,
+            password: data.password,
+            company: data.company || "",
+          }),
+        });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok || !body.ok) {
+          throw new Error(body.error || body.detail || "Could not create account");
+        }
+        status.className = "status ok";
+        status.innerHTML =
+          "Account created. <a href=\"https://support.vexrack.com\" style=\"color:inherit\">Sign in now</a> with username <strong>" +
+          String(body.username || data.username).replace(/[<>&]/g, "") +
+          "</strong>, then tell Chris so he can attach your notes.";
+        form.reset();
+      } catch (err) {
+        status.className = "status err";
+        status.textContent = String(err && err.message ? err.message : err);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+﻿Shorts Posting — TikTok form (UPDATED URLs)
+==========================================
+
+App icon: Desktop\Shorts-Posting-TikTok\icon-1024.png
+
+App name: Shorts Posting
+Category: Entertainment
+Description: Personal tool to upload my own short videos to my TikTok account from my PC.
+Platforms: Desktop (Login Kit Desktop redirect required)
+
+Terms of Service URL:
+https://legal.dobasmp.net/terms.html
+
+Privacy Policy URL:
+https://legal.dobasmp.net/privacy.html
+
+Website URL (if asked):
+https://legal.dobasmp.net/
+
+VERIFY URL IN TIKTOK (required):
+1. In your TikTok app page, click URL properties
+2. Choose Domain (preferred)
+3. Enter: legal.dobasmp.net   (or dobasmp.net if it asks for root)
+4. TikTok will give a DNS TXT (or similar) value
+5. Tell me that TXT name + value and I will add it in Cloudflare
+6. Click Verify in TikTok
+
+If they only offer URL prefix:
+- Enter https://legal.dobasmp.net/
+- Download the signature file
+- Put it on your Desktop Shorts-Posting-TikTok folder and tell me the exact filename
+- I will host it on legal.dobasmp.net
+
+Redirect: http://localhost:8787/callback
+Products: Login Kit + Content Posting API
+Desktop redirect: http://127.0.0.1:8788/callback
+Submitted for App Review 2026-09-27 (status: In review). Demo: TikTok-App-Review-Demo.mp4.

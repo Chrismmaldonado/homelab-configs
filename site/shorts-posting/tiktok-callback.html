@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TikTok login - Shorts Posting</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 36rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #111; }
+    h1 { font-size: 1.4rem; }
+    code, textarea { font-family: ui-monospace, Consolas, monospace; font-size: 0.9rem; }
+    textarea { width: 100%; min-height: 5rem; padding: 0.75rem; border: 1px solid #ccc; border-radius: 8px; }
+    .ok { color: #047857; }
+    .err { color: #b91c1c; }
+    button { margin-top: 0.75rem; padding: 0.55rem 1rem; border: 0; border-radius: 8px; background: #111; color: #fff; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>TikTok login</h1>
+  <p id="status">Reading redirect…</p>
+  <textarea id="code" readonly placeholder="Authorization code will appear here"></textarea>
+  <button type="button" id="copy">Copy code</button>
+  <p>Paste this into Shorts Poster when it asks for the TikTok redirect URL or code.</p>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const err = params.get("error");
+    const desc = params.get("error_description") || "";
+    const code = params.get("code") || "";
+    const status = document.getElementById("status");
+    const box = document.getElementById("code");
+    if (err) {
+      status.className = "err";
+      status.textContent = "TikTok error: " + err + (desc ? " - " + desc : "");
+    } else if (code) {
+      status.className = "ok";
+      status.textContent = "Connected. Copy the code below into Shorts Poster.";
+      box.value = code;
+    } else {
+      status.className = "err";
+      status.textContent = "No code in this URL. Start Connect from Shorts Poster again.";
+    }
+    document.getElementById("copy").onclick = async () => {
+      if (!box.value) return;
+      await navigator.clipboard.writeText(box.value);
+      status.textContent = "Copied. Paste it into Shorts Poster.";
+    };
+  </script>
+</body>
+</html>
