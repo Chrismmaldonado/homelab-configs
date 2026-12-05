@@ -1,0 +1,12 @@
+[Unit]
+Description=Run game priority balancer every minute
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=1min
+AccuracySec=15s
+Persistent=true
+Unit=homelab-game-priority.service
+
+[Install]
+WantedBy=timers.target

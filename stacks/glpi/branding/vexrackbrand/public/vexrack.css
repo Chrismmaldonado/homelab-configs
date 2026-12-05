@@ -1,0 +1,178 @@
+/* Vexrack IT brand reskin for GLPI.
+   Palette: deep navy page, teal accent (#14b8a6 / hover #0d9488), dark tile logo. */
+
+:root {
+    --tblr-primary: #0d9488 !important;
+    --tblr-primary-rgb: 13, 148, 136 !important;
+    --tblr-link-color: #0d9488 !important;
+    --tblr-link-hover-color: #14b8a6 !important;
+}
+
+/* ---------- Login / anonymous pages ---------- */
+body.page-anonymous,
+.page-anonymous .page {
+    background: linear-gradient(160deg, #0b1220 0%, #0f1e2e 55%, #0b2530 100%) !important;
+}
+
+.page-anonymous .card {
+    border: 1px solid rgba(20, 184, 166, 0.25) !important;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45) !important;
+    border-radius: 14px !important;
+}
+
+.page-anonymous .btn-primary,
+.btn-primary {
+    background-color: #0d9488 !important;
+    border-color: #0d9488 !important;
+    color: #ffffff !important;
+}
+
+.page-anonymous .btn-primary:hover,
+.btn-primary:hover {
+    background-color: #14b8a6 !important;
+    border-color: #14b8a6 !important;
+}
+
+.page-anonymous .form-control:focus,
+.page-anonymous .form-select:focus {
+    border-color: #14b8a6 !important;
+    box-shadow: 0 0 0 0.2rem rgba(20, 184, 166, 0.22) !important;
+}
+
+/* welcome text + headings stay readable on light card */
+.page-anonymous .rich_text_container {
+    color: #c2d2ce !important;
+}
+
+/* hide the GLPI copyright footer and auth-source picker on login */
+.page-anonymous .copyright,
+.page-anonymous div:has(> select[name="auth"]) {
+    display: none !important;
+}
+
+/* login help link strip */
+.page-anonymous .text-center.mt-3 a {
+    color: #94a3b8 !important;
+}
+
+/* ---------- Authenticated interface accents ---------- */
+.btn-primary,
+.btn-outline-primary {
+    --tblr-btn-color: #0d9488;
+}
+a {
+    color: #0d9488;
+}
+a:hover {
+    color: #14b8a6;
+}
+
+/* top navbar: deep navy with teal edge */
+.navbar-nav,
+#header {
+    --tblr-navbar-bg: #0b1220;
+}
+
+/* primary buttons everywhere */
+.btn-primary,
+.btn-primary:active,
+.btn-primary:focus {
+    background-color: #0d9488 !important;
+    border-color: #0d9488 !important;
+    color: #fff !important;
+}
+.btn-primary:hover {
+    background-color: #14b8a6 !important;
+    border-color: #14b8a6 !important;
+}
+
+/* links inside tables/forms keep brand accent */
+.table a,
+.card a {
+    color: #0d9488;
+}
+
+/* hide GLPI footer credit in the app footer */
+footer .copyright,
+.footer .copyright,
+a[href*="glpi-project"] {
+    display: none !important;
+}
+
+/* ---------- Vexrack workspace: pin bar + pin stars ---------- */
+.vx-pinbar {
+    border-bottom: 1px solid rgba(69, 212, 198, 0.18);
+    margin-bottom: 6px;
+    padding-bottom: 6px;
+}
+
+.vx-pinbar-head {
+    padding: 6px 14px 2px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #45d4c6;
+    opacity: 0.85;
+}
+
+a.nav-link.vx-pin {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px;
+    border-radius: 8px;
+    margin: 1px 6px;
+    color: inherit;
+    position: relative;
+}
+
+a.nav-link.vx-pin:hover {
+    background: rgba(46, 196, 182, 0.14);
+}
+
+a.nav-link.vx-pin i.ti {
+    color: #45d4c6;
+}
+
+.vx-unpin {
+    margin-left: auto;
+    font-size: 1rem;
+    line-height: 1;
+    padding: 2px 6px;
+    border-radius: 6px;
+    color: #8fa39e;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+a.nav-link.vx-pin:hover .vx-unpin {
+    opacity: 1;
+}
+
+.vx-unpin:hover {
+    background: rgba(220, 80, 80, 0.25);
+    color: #fff;
+}
+
+/* pin icons inside dropdown menu items - left edge, always visible */
+.vx-star {
+    cursor: pointer;
+    color: #5d6d69;
+    opacity: 0.55;
+    margin-right: 7px;
+    font-size: 0.95em;
+    vertical-align: -1px;
+    transition: color 0.15s, opacity 0.15s, transform 0.15s;
+}
+
+.vx-star:hover {
+    color: #45d4c6;
+    opacity: 1;
+    transform: scale(1.15);
+}
+
+.vx-star.vx-starred {
+    color: #2ec4b6;
+    opacity: 1;
+}

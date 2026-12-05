@@ -1,0 +1,50 @@
+/*
+ * Vexrack IT theme for GLPI - dark, teal-accented, matching vexrack.com.
+ * Custom GLPI theme: place in GLPI_THEMES_DIR (_themes), select as palette.
+ */
+
+$is-dark: true;
+
+:root[data-glpi-theme="vexrack"] {
+    --tblr-dark: #0d1517;
+    --tblr-light: #a8bcb8;
+    --tblr-body-bg: #0b1012;
+    --tblr-bg-surface: #101a18;
+    --tblr-bg-surface-secondary: #14211e;
+    --tblr-body-color: #c2d2ce;
+    --tblr-primary-rgb: 46, 196, 182;
+    --tblr-primary-fg: #04201d;
+    --tblr-secondary: #8fa39e;
+    --tblr-secondary-fg: #0b1012;
+    --tblr-link-color-rgb: 69, 212, 198;
+    --tblr-muted: #6d7f7b;
+    --tblr-badge-bg: var(--tblr-light);
+    --tblr-badge-color: var(--tblr-dark);
+    --tblr-border-color: rgba(238, 244, 243, 0.08);
+    --glpi-form-header-fg: #45d4c6;
+    --glpi-form-header-border-color: transparent;
+    --glpi-mainmenu-bg: #0d1517;
+    --glpi-mainmenu-fg: #eef4f3b3;
+    --glpi-helpdesk-header: hsl(172deg, 24%, 22%);
+    --glpi-helpdesk-tiles-section-bg: hsl(172deg, 22%, 17%);
+    --glpi-helpdesk-tabs-section-bg: hsl(172deg, 24%, 13%);
+    --glpi-tabs-bg: #0d1614;
+    --glpi-tabs-fg: var(--tblr-light);
+    --glpi-tabs-border-color: transparent;
+    --glpi-tabs-active-bg: #16302b;
+    --glpi-tabs-active-fg: #eef4f3;
+    --glpi-tabs-active-border-color: transparent;
+    --glpi-itil-secondary-bg: #0d1614;
+    --glpi-timeline-fup-bg: #0e1917;
+    --glpi-timeline-fup-fg: #93a8a3;
+    --glpi-timeline-fup-border: #1e3530;
+    --glpi-palette-color-1: #0e3a35;
+    --glpi-palette-color-2: #04201d;
+    --glpi-palette-color-3: #2ec4b6;
+    --glpi-palette-color-4: #45d4c6;
+
+    // Helpdesk header illustration gradients
+    --glpi-illustrations-gradient-1: hsl(172deg, 30%, 55%);
+    --glpi-illustrations-gradient-2: hsl(172deg, 32%, 28%);
+    --glpi-illustrations-gradient-3: hsl(172deg, 35%, 14%);
+}

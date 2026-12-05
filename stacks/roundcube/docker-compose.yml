@@ -1,0 +1,36 @@
+services:
+  roundcube:
+    image: roundcube/roundcubemail:latest
+    container_name: roundcube
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3016:80"
+    environment:
+      TZ: America/Chicago
+      # Overridden by custom.inc.php; keep in sync with shared mail network.
+      ROUNDCUBEMAIL_DEFAULT_HOST: ssl://stalwart
+      ROUNDCUBEMAIL_DEFAULT_PORT: 993
+      ROUNDCUBEMAIL_SMTP_SERVER: ssl://stalwart
+      ROUNDCUBEMAIL_SMTP_PORT: 465
+      ROUNDCUBEMAIL_UPLOAD_MAX_FILESIZE: 25M
+      ROUNDCUBEMAIL_SKIN: elastic
+    volumes:
+      - roundcube-data:/var/roundcube
+      - ./config/custom.inc.php:/var/roundcube/config/custom.inc.php:ro
+      - ./plugins/accountpicker:/var/www/html/plugins/accountpicker:ro
+    networks:
+      - default
+      - mail_internal
+    labels:
+      maintenant.group: "mail"
+      maintenant.endpoint.0.http: "http://127.0.0.1:3016"
+      maintenant.endpoint.0.interval: "60s"
+      maintenant.endpoint.0.http.expected-status: "200,301,302,401,403"
+
+networks:
+  mail_internal:
+    name: mail_internal
+    external: true
+
+volumes:
+  roundcube-data:

@@ -1,72 +1,107 @@
 ---
 - Administration:
     - Maintenant:
-        href: https://monitor.dobasmp.net
+        href: https://monitor.chrismaldonado.net
         description: Uptime, metrics, and logs
         icon: mdi-monitor-dashboard
         server: my-docker
         container: maintenant
     - Wazuh:
-        href: https://wazuh.dobasmp.net
+        href: https://wazuh.chrismaldonado.net
         description: Endpoint security and SIEM
         icon: mdi-shield-search
         server: my-docker
         container: single-node-wazuh.dashboard-1
     - Visitors:
-        href: http://192.168.1.213:8787/dash
-        description: Portfolio traffic
+        href: https://ingest.chrismaldonado.net/dash
+        description: Portfolio visitor log (all IPs)
         icon: mdi-account-eye
+        server: my-docker
+        container: visitor-intel
+    - GLPI:
+        href: https://glpi.chrismaldonado.net
+        description: Vexrack tickets / ITSM
+        icon: mdi-ticket-account
+        server: my-docker
+        container: glpi
 
 - Daily Use:
-    - SearXNG:
-        href: https://search.dobasmp.net
-        description: Private search
-        icon: searxng.png
+    - Pterodactyl:
+        href: https://panel.chrismaldonado.net
+        description: Game server panel
+        icon: mdi-server
         server: my-docker
-        container: searxng
-    - Nextcloud:
-        href: https://cloud.dobasmp.net
-        description: Files and sync
-        icon: nextcloud.png
+        container: pterodactyl-panel
+        widget:
+          type: pterodactyl
+          url: http://127.0.0.1:8090
+          key: "{{HOMEPAGE_VAR_PTERODACTYL_KEY}}"
+          fields: ["nodes", "servers"]
+    - Mail:
+        href: https://mail.chrismaldonado.net
+        description: Webmail (Roundcube)
+        icon: mdi-email
         server: my-docker
-        container: nextcloud
-    - Paperless:
-        href: https://paperless.dobasmp.net
-        description: Document archive
-        icon: paperless-ngx.png
+        container: roundcube
+    - Trades:
+        href: https://trades.chrismaldonado.net
+        description: Portfolio
+        icon: mdi-chart-line
         server: my-docker
-        container: paperless
+        container: papertrader
     - Minecraft:
-        href: https://map.dobasmp.net
-        description: DoBASMP server
+        href: https://panel.chrismaldonado.net
+        description: DoBASMP Fabric via Pterodactyl
         icon: minecraft.png
-    - BlueMap:
-        href: https://map.dobasmp.net
-        description: Live world map
-        icon: mdi-map
+        server: my-docker
+        container: d161204a-a9a0-46cd-b67e-45b1269a431a
+        widget:
+          type: minecraft
+          url: udp://192.168.1.213:25565
+          fields: ["players", "version", "status"]
+    - Valheim:
+        href: https://panel.chrismaldonado.net
+        description: "valheim.dobasmp.net:2456 · pass folks · Pterodactyl"
+        icon: mdi-sword-cross
+        server: my-docker
+        container: e4334194-fb96-4345-931f-95bd314e77bb
 
 - Background Services:
     - AdGuard:
-        href: https://adguard.dobasmp.net
+        href: https://adguard.chrismaldonado.net
         description: DNS and filtering
         icon: adguard-home.png
         server: my-docker
         container: adguard
+        widget:
+          type: adguard
+          url: http://127.0.0.1:3000
+          username: "{{HOMEPAGE_VAR_ADGUARD_USER}}"
+          password: "{{HOMEPAGE_VAR_ADGUARD_PASSWORD}}"
+          fields: ["queries", "blocked", "latency"]
+    - CrowdSec:
+        href: https://app.crowdsec.net
+        description: Intrusion detection and bans
+        icon: mdi-shield-account
+        server: my-docker
+        container: crowdsec
+        target: _blank
+        widget:
+          type: crowdsec
+          url: http://127.0.0.1:8080
+          username: "{{HOMEPAGE_VAR_CROWDSEC_USER}}"
+          password: "{{HOMEPAGE_VAR_CROWDSEC_PASSWORD}}"
+          limit24h: true
+          fields: ["alerts", "bans"]
     - Caddy:
-        href: https://proxy.dobasmp.net
+        href: https://proxy.chrismaldonado.net
         description: Reverse proxy and TLS
         icon: caddy.png
         server: my-docker
         container: caddy
     - OpenCanary:
-        href: https://monitor.dobasmp.net
+        href: https://monitor.chrismaldonado.net
         description: LAN honeypot alerts
         icon: mdi-radar
         server: my-docker
         container: opencanary
-    - CrowdSec:
-        href: https://crowdsec.dobasmp.net
-        description: Intrusion detection and bans
-        icon: mdi-shield-account
-        server: my-docker
-        container: crowdsec

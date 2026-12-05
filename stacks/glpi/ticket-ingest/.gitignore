@@ -1,0 +1,3 @@
+.env
+worker-secrets.env
+seed-tokens.sql

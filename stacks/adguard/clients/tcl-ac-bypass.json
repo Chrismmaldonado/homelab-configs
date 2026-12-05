@@ -1,0 +1,23 @@
+{
+  "name": "TCL-AC",
+  "ids": [
+    "MAC_OR_IP_PLACEHOLDER"
+  ],
+  "tags": [
+    "device_iot",
+    "device_other"
+  ],
+  "use_global_settings": false,
+  "filtering_enabled": false,
+  "parental_enabled": false,
+  "safebrowsing_enabled": false,
+  "safesearch_enabled": false,
+  "use_global_blocked_services": false,
+  "blocked_services": [],
+  "upstreams": [
+    "1.1.1.1",
+    "8.8.8.8"
+  ],
+  "ignore_querylog": false,
+  "ignore_statistics": false
+}

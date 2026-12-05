@@ -7,10 +7,6 @@ findmnt /mnt/backup-usb >/dev/null || mount /mnt/backup-usb
 
 STAGE=/mnt/backup-usb/restic-stage
 mkdir -p "$STAGE"
-# Nextcloud DB dump (best-effort)
-if docker ps --format '{{.Names}}' | grep -qx nextcloud-db; then
-  docker exec nextcloud-db pg_dump -U nextcloud nextcloud > "$STAGE/nextcloud.sql" || true
-fi
 
 restic backup --tag homelab \
   /opt/stacks/proxy/Caddyfile \

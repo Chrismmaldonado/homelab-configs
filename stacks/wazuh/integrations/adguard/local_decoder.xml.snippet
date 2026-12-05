@@ -1,0 +1,26 @@
+<!--
+  AdGuard Home query log decoder for Wazuh.
+  Expects one NDJSON object per line from querylog.json, optionally
+  prefixed by a shipper. Minimal fields used by rules below:
+
+  {"T":"...","QH":"example.com","QT":"A","IP":"192.168.1.50","Result":{"IsFiltered":true,"Reason":3,"Rules":[{"Text":"||example.com^","FilterListID":1}]},"Upstream":"1.1.1.1"}
+
+  Install on manager:
+    /var/ossec/etc/decoders/local_decoder.xml  (merge/append)
+  Then: /var/ossec/bin/wazuh-control restart
+-->
+
+<decoder name="adguard-querylog">
+  <prematch>^{"T":</prematch>
+</decoder>
+
+<decoder name="adguard-querylog-fields">
+  <parent>adguard-querylog</parent>
+  <regex type="pcre2">"QH"\s*:\s*"(?P<url>[^"]+)".*?"IP"\s*:\s*"(?P<srcip>[^"]+)"</regex>
+</decoder>
+
+<decoder name="adguard-querylog-filtered">
+  <parent>adguard-querylog</parent>
+  <regex type="pcre2">"IsFiltered"\s*:\s*true</regex>
+  <order>extra_data</order>
+</decoder>

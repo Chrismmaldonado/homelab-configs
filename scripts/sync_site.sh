@@ -4,8 +4,13 @@ SITE=/opt/stacks/site
 HASHFILE=/opt/stacks/site/.status.hash
 METRIC_STAMP=/opt/stacks/site/.metrics.deploy
 METRIC_INTERVAL=600
-PW=9450
-dsudo() { echo "$PW" | sudo -S "$@"; }
+if [ -n "${HOMELAB_SUDO_PASSWORD:-}" ]; then
+  dsudo() { printf '%s\n' "$HOMELAB_SUDO_PASSWORD" | sudo -S -p '' "$@"; }
+elif [ -f /tmp/hl-sudo.pw ]; then
+  dsudo() { sudo -S -p '' "$@" </tmp/hl-sudo.pw; }
+else
+  dsudo() { sudo "$@"; }
+fi
 
 dsudo python3 /opt/stacks/fetch_status.py
 

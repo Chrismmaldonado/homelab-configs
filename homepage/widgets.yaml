@@ -21,8 +21,7 @@
     units: imperial
     cache: 5
 - search:
-    provider: custom
-    url: https://search.dobasmp.net/search?q=
+    provider: duckduckgo
     target: _blank
     focus: false
     showSearchSuggestions: true

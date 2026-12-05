@@ -1,0 +1,13 @@
+<!--
+  Add to Wazuh agent on the OptiPlex: /var/ossec/etc/ossec.conf
+  inside <ossec_config>, then: sudo systemctl restart wazuh-agent
+
+  AdGuard querylog.json is NDJSON (one JSON object per line).
+  Using json log_format so Wazuh can parse fields; decoder still helps matching.
+-->
+
+  <localfile>
+    <log_format>json</log_format>
+    <location>/opt/stacks/adguard/work/data/querylog.json</location>
+    <label key="source">adguard-querylog</label>
+  </localfile>

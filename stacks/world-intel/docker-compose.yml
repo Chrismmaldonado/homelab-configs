@@ -1,0 +1,34 @@
+name: world-intel
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "5m"
+    max-file: "2"
+
+services:
+  world-intel:
+    build: .
+    image: homelab-world-intel:local
+    container_name: world-intel
+    restart: unless-stopped
+    mem_limit: 1g
+    mem_reservation: 256m
+    cpus: "1.0"
+    ports:
+      - "127.0.0.1:3032:8501"
+    env_file:
+      - path: ./secrets.env
+        required: false
+    environment:
+      TZ: America/Chicago
+      WORLD_INTEL_DASHBOARD_HOST: "0.0.0.0"
+      WORLD_INTEL_DASHBOARD_PORT: "8501"
+      HOME: /data
+    volumes:
+      - ./data:/data
+    security_opt:
+      - no-new-privileges:true
+    logging: *logging
+    labels:
+      maintenant.update.ignore_major: "true"

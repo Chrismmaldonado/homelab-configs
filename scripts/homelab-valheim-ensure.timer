@@ -1,0 +1,12 @@
+[Unit]
+Description=Valheim self-heal (boot + every 2 min if down)
+
+[Timer]
+OnBootSec=60s
+OnUnitInactiveSec=2min
+AccuracySec=20s
+Persistent=true
+Unit=homelab-valheim-ensure.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,30 @@
+services:
+  visitor-intel:
+    build: .
+    container_name: visitor-intel
+    restart: unless-stopped
+    env_file:
+      - ./secrets.env
+    ports:
+      - "127.0.0.1:8787:8787"
+      - "${HOMELAB_LAN_IP:-192.168.1.213}:8787:8787"
+    volumes:
+      - ./data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=8M,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    labels:
+      maintenant.group: "security"
+      maintenant.name: "Visitor intel"
+
+  cloudflared-ingest:
+    profiles: ["quick-tunnel"]
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared-ingest
+    restart: unless-stopped
+    network_mode: host
+    command: tunnel --no-autoupdate --url http://127.0.0.1:8787

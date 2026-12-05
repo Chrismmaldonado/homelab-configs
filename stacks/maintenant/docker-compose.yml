@@ -17,8 +17,8 @@ services:
     environment:
       MAINTENANT_ADDR: "127.0.0.1:3020"
       MAINTENANT_DB: "/data/maintenant.db"
-      MAINTENANT_BASE_URL: "https://monitor.dobasmp.net"
-      MAINTENANT_STATUS_URL: "https://monitor.dobasmp.net/status"
+      MAINTENANT_BASE_URL: "https://monitor.chrismaldonado.net"
+      MAINTENANT_STATUS_URL: "https://monitor.chrismaldonado.net/status"
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3020/api/v1/health >/dev/null || exit 1"]
       interval: 30s
@@ -26,23 +26,20 @@ services:
       start_period: 10s
       retries: 3
     labels:
-      maintenant.endpoint.0.http: "https://home.dobasmp.net"
+      maintenant.endpoint.0.http: "https://home.chrismaldonado.net"
       maintenant.endpoint.0.interval: "60s"
       maintenant.endpoint.0.http.expected-status: "200,301,302"
-      maintenant.endpoint.1.http: "https://adguard.dobasmp.net"
+      maintenant.endpoint.1.http: "https://adguard.chrismaldonado.net"
       maintenant.endpoint.1.interval: "60s"
       maintenant.endpoint.1.http.expected-status: "200,301,302"
-      maintenant.endpoint.2.http: "https://paperless.dobasmp.net"
+      maintenant.endpoint.2.http: "https://wazuh.chrismaldonado.net"
       maintenant.endpoint.2.interval: "60s"
       maintenant.endpoint.2.http.expected-status: "200,301,302"
       maintenant.endpoint.2.http.tls-verify: "false"
-      maintenant.endpoint.3.http: "https://wazuh.dobasmp.net"
+      maintenant.endpoint.3.tcp: "192.168.1.213:25565"
       maintenant.endpoint.3.interval: "60s"
-      maintenant.endpoint.3.http.expected-status: "200,301,302"
-      maintenant.endpoint.3.http.tls-verify: "false"
-      maintenant.endpoint.4.tcp: "127.0.0.1:8088"
+      maintenant.endpoint.4.http: "https://trades.chrismaldonado.net"
       maintenant.endpoint.4.interval: "60s"
-      maintenant.endpoint.5.tcp: "127.0.0.1:25565"
-      maintenant.endpoint.5.interval: "60s"
+      maintenant.endpoint.4.http.expected-status: "200,301,302"
 volumes:
   maintenant-data:

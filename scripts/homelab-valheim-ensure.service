@@ -1,0 +1,12 @@
+[Unit]
+Description=Ensure Valheim server container is running
+After=network-online.target docker.service
+Wants=network-online.target docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/homelab-valheim-ensure.sh
+TimeoutStartSec=10min
+
+[Install]
+WantedBy=multi-user.target

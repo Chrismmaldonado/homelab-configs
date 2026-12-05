@@ -1,0 +1,40 @@
+<!--
+  AdGuard Home rules for Wazuh.
+  Merge into manager /var/ossec/etc/rules/local_rules.xml then restart manager.
+
+  Rule IDs 100100-100119 reserved for AdGuard DNS in this homelab.
+  Replace TCL_AC_IP below after the AC gets a DHCP lease / reservation.
+-->
+
+<group name="adguard,dns,local,">
+
+  <rule id="100100" level="3">
+    <decoded_as>adguard-querylog</decoded_as>
+    <description>AdGuard Home DNS query observed</description>
+    <group>adguard_query,</group>
+  </rule>
+
+  <rule id="100101" level="7">
+    <if_sid>100100</if_sid>
+    <match>"IsFiltered":true</match>
+    <description>AdGuard Home blocked DNS query for $(url) from $(srcip)</description>
+    <group>adguard_blocked,pci_dss_10.6.1,</group>
+  </rule>
+
+  <!-- Alert when the TCL AC (or phone running TCL app) has a DNS block -->
+  <rule id="100110" level="10">
+    <if_sid>100101</if_sid>
+    <srcip>TCL_AC_IP</srcip>
+    <description>AdGuard blocked DNS for TCL AC client $(srcip) domain=$(url) — may break pairing/cloud control</description>
+    <group>adguard_blocked,iot,tcl_ac,</group>
+  </rule>
+
+  <!-- Catch TCL / Tuya cloud domains being blocked from any client -->
+  <rule id="100111" level="9">
+    <if_sid>100101</if_sid>
+    <url type="pcre2">(?i)(tuya|tuyacn|tcljd|smartlife|aircondition)</url>
+    <description>AdGuard blocked TCL/Tuya-related domain $(url) from $(srcip)</description>
+    <group>adguard_blocked,iot,tcl_ac,</group>
+  </rule>
+
+</group>

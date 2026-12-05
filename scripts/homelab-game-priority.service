@@ -1,0 +1,9 @@
+[Unit]
+Description=Homelab Minecraft/Valheim CPU priority by player count
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/opt/stacks/valheim/priority.env
+ExecStart=/usr/local/bin/homelab-game-priority.sh

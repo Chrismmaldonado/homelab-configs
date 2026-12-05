@@ -1,0 +1,25 @@
+# Dynatrace OneAgent is masked on this host (2026-11-06); no unshare preload bypass needed.
+services:
+  ntopng:
+    image: ntop/ntopng:latest
+    container_name: ntopng
+    restart: unless-stopped
+    network_mode: host
+    privileged: true
+    volumes:
+      - ./data:/var/lib/ntopng
+    command:
+      - ntopng
+      - -i
+      - enp0s31f6
+      - -w
+      - 127.0.0.1:3009
+      - --community
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    labels:
+      maintenant.update.ignore_major: "true"
+      maintenant.group: "network"
+      maintenant.name: "ntopng"
+      maintenant.security.ignore: "true"

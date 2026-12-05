@@ -1,0 +1,106 @@
+# GLPI (self-hosted ITSM / ServiceNow-lite) for Vexrack tickets + asset history.
+# UI: https://glpi.chrismaldonado.net (LAN AdGuard) or http://127.0.0.1:3040
+name: glpi
+
+services:
+  glpi:
+    image: glpi/glpi:latest
+    container_name: glpi
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env
+    volumes:
+      - glpi_data:/var/glpi
+      - /opt/stacks/glpi/branding/logos:/var/www/glpi/public/pics/logos:ro
+      - /opt/stacks/glpi/branding/vexrackbrand:/var/www/glpi/marketplace/vexrackbrand:ro
+    ports:
+      - "127.0.0.1:3040:80"
+    environment:
+      TZ: America/Chicago
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1/ >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      start_period: 90s
+      retries: 5
+
+  db:
+    image: mysql:8.4
+    container_name: glpi-db
+    restart: unless-stopped
+    volumes:
+      - db_data:/var/lib/mysql
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: ${GLPI_DB_NAME}
+      MYSQL_USER: ${GLPI_DB_USER}
+      MYSQL_PASSWORD: ${GLPI_DB_PASSWORD}
+      TZ: America/Chicago
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u${GLPI_DB_USER}", "-p${GLPI_DB_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 10
+
+  # Public path: https://ingest.chrismaldonado.net/ticket (Caddy → 127.0.0.1:3041)
+  # Worker /api/ticket POSTs here so site tickets land in GLPI without a mail collector.
+  ticket-ingest:
+    build: ./ticket-ingest
+    container_name: glpi-ticket-ingest
+    restart: unless-stopped
+    depends_on:
+      glpi:
+        condition: service_healthy
+    env_file:
+      - ./ticket-ingest/.env
+    ports:
+      - "127.0.0.1:3041:3041"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  # Emails customer once when ticket category is Ready for Pickup.
+  # Replaces the old Google Voice pickup-texter.
+  pickup-notifier:
+    build: ./pickup-notifier
+    container_name: glpi-pickup-notifier
+    restart: unless-stopped
+    depends_on:
+      glpi:
+        condition: service_healthy
+    env_file: ./ticket-ingest/.env
+    volumes:
+      - ./pickup-notifier/data:/data
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      TZ: America/Chicago
+      POLL_SECONDS: "90"
+
+  # Emails customer once when ticket first hits Solved (5) or Closed (6).
+  close-notifier:
+    build: ./close-notifier
+    container_name: glpi-close-notifier
+    restart: unless-stopped
+    depends_on:
+      glpi:
+        condition: service_healthy
+    env_file: ./ticket-ingest/.env
+    volumes:
+      - ./close-notifier/data:/data
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      TZ: America/Chicago
+      POLL_SECONDS: "90"
+
+volumes:
+  assistant_data:
+  glpi_data:
+  db_data:

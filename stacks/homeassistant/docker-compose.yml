@@ -1,0 +1,19 @@
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: homeassistant
+    restart: unless-stopped
+    stop_grace_period: 60s
+    mem_limit: 1536m
+    network_mode: host
+    environment:
+      TZ: America/Chicago
+    volumes:
+      - ./config:/config
+      - /etc/localtime:/etc/localtime:ro
+    labels:
+      maintenant.group: "home"
+      maintenant.name: "homeassistant"
+      maintenant.endpoint.0.http: "http://127.0.0.1:8123"
+      maintenant.endpoint.0.interval: "60s"
+      maintenant.endpoint.0.http.expected-status: "200,201,301,302"

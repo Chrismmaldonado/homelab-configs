@@ -1,0 +1,15 @@
+# Minimal config. UI + packages own most settings after onboarding.
+default_config:
+
+http:
+  use_x_forwarded_for: true
+  trusted_proxies:
+    - 127.0.0.1
+    - ::1
+
+homeassistant:
+  name: Homelab
+  unit_system: imperial
+  currency: USD
+  time_zone: America/Chicago
+  country: US
