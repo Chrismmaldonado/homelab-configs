@@ -4,6 +4,19 @@ fix-history.sh
 PUSH.md
 fix-history.sh
 
+# secrets / live credentials
+**/.env
+!**/.env.example
+**/chris-wg.conf
+**/*.mobileconfig
+!**/*.mobileconfig.example
+site/ws-config.json
+stacks/pterodactyl/.panel-admin.env
+stacks/pterodactyl/.api-token
+stacks/pterodactyl/.server-uuid
+stacks/pterodactyl/.server-id
+stacks/pterodactyl/data/
+
 # local backups and logs
 *.bak
 *.bak-*
@@ -11,3 +24,27 @@ fix-history.sh
 homepage/logs/
 **/*.log
 
+
+# shorts uploader secrets
+tools/shorts-uploader/secrets/
+tools/shorts-uploader/.env
+tools/shorts-uploader/token_*.json
+tools/shorts-uploader/.venv/
+
+
+# personal / non-public files (PUBLIC repo - never commit)
+AGENT_MEMORY_HOMELAB_CONFIGS.md
+COACH_STATE.json
+HANDOFF.md
+quotes/
+.cursor/
+gbp-*.png
+folk
+folks
+query
+
+# never-commit: personal + secrets (added 2026-12-05 hardening)
+COACH_STATE.json
+**/secrets.env
+**/*-secrets.env
+.cursor/
